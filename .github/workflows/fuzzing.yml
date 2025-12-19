@@ -37,7 +37,9 @@ jobs:
 
       - name: Run fuzzing
         run: |
-          $HOME/go/bin/ffuf || true
+          $HOME/go/bin/ffuf -w SQL-Injection -u http://localhost:3000/rest/user/login\
+          -X POST -H "Content-Type: application/json" -d '{"email": "FUZZ", "password": "pass1"}'\
+          -mc 200 -o ffuf-report.json || true
 
       - name: Get Logs from Service
         run: |
@@ -49,3 +51,4 @@ jobs:
           name: security-reports-bundle
           path: |
             juice-logs.log
+            ffuf-report.json
